@@ -1,0 +1,6 @@
+{
+  "name": "UNIT_31 — DORMANT",
+  "description": "Interactive twelve-pane fractured glass exhibition showcasing UNIT_31 (DORMANT).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

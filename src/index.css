@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #1b1819;
+  overflow: hidden;
+}
+
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+}
+
+#gl.hot {
+  cursor: pointer;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --u is one design unit (1/1000 of the reference height), set from engine.ts */
+#actions {
+  position: fixed;
+  z-index: 1;
+  right: calc(40 * var(--u, 1px));
+  bottom: calc(38 * var(--u, 1px));
+  display: flex;
+  gap: calc(15 * var(--u, 1px));
+  font: 500 max(11px, calc(16.6 * var(--u, 1px))) / 1 "Kode Mono", ui-monospace, monospace;
+  transition: opacity 0.35s steps(5), clip-path 0.45s steps(7);
+  clip-path: inset(0);
+}
+
+#actions[hidden] {
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: opacity 0.2s steps(4), clip-path 0.25s steps(5), visibility 0s 0.25s;
+}
+
+#actions > * {
+  appearance: none;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  height: max(38px, calc(49 * var(--u, 1px)));
+  padding: 0 calc(20 * var(--u, 1px));
+  display: grid;
+  place-items: center;
+  border-radius: calc(6 * var(--u, 1px));
+  border: 1px solid rgb(240 234 226 / 0.62);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#seal {
+  background: rgb(24 14 38 / 0.68);
+  color: #f3ecff;
+}
+
+#seal:hover {
+  background: #cfa2ff;
+  color: #160b26;
+}
+
+#actions > :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
